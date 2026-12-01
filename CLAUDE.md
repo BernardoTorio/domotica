@@ -1,6 +1,6 @@
 # Instalaciones Domóticas · 2MT — I.E.S. Trinidad Arroyo (Palencia)
 
-Web de clase del módulo de Instalaciones Domóticas (grupo 2MT): apuntes y prácticas en PDF, animaciones HTML de los esquemas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/domotica/** (repositorio `BernardoTorio/domotica`, carpeta local `C:\dev\domotica`).
+Web de clase del módulo de Instalaciones Domóticas (grupo 2MT): apuntes y prácticas en PDF, animaciones HTML de los esquemas y tests. Se publica con **GitHub Pages** desde `main`, carpeta raíz: **https://bernardotorio.github.io/domotica/** (repositorio `BernardoTorio/domotica`, carpeta local `C:\dev\instituto\domotica`).
 
 Es la misma web que la de Automatismos (`BernardoTorio/automatismos`) con otros colores y otro contenido: **las tres webs (automatismos, domotica, maquinas) se mueven igual**. Antes de cambiar la portada, la tira de las animaciones o el motor de los tests, mira cómo está hecho en Automatismos y copia de allí.
 
@@ -93,24 +93,36 @@ Mismo motor que los de Automatismos (`DATA`, `IMGS`, `show`, `paint`, `answer`, 
 - Relé auxiliar: común arriba (11, 21) y NC/NA abajo (12-14, 22-24).
 - «Borne» = **tornillo** del aparato. **La aclaración «borne = tornillo» solo se pone en las Prácticas 1 y 2**; en las demás prácticas, exámenes, tests y animaciones ya no se repite (lo pidió el profesor: queda muy repetitivo).
 
+## Valores fijos (se repiten en las páginas: respetarlos en las nuevas)
+Entre paréntesis, en cuántos `.html` aparecen (hay 14: 11 animaciones, 2 tests y la portada).
+- **Paleta de las animaciones** (`:root`, 11): `--bg #eef2ea`, `--ink #141414`, `--muted #4b5563`, `--paper #ffffff`, `--accent #4f7f2a`, `--head #1F4E79`; cables 230 V `--fase #7B3F00` (marrón; 12 con la portada) y `--neutro #1F5FD0`; 12 Vcc `--pos #D00000` y `--neg #141414`; tierra `--pe #3A9A3A` (`stroke-dasharray:4 3`); corriente `--flow #ffb800`. Oscuro: `--bg #141a20`, `--paper #1e252d`, `--ink #e9edf1`, `--muted #a9b4bf`, `--fase #c9864a`, `--neutro #6fa8ff`, `--flow #ffd23f`. Verdes de la portada, los de Automatismos (`#5E8C1A`, `#6A9A1F`, `#9CCB4A`).
+- **Colores de los cajones** (11): «Qué está pasando» y `.pqs` en azul (`--como #DDEBF7`, borde `--como-b #2E75B6`); IDEA CLAVE verde (`--idea #E2EFDA` / `#548235`); ¡OJO! rojo (`--ojo #FCE4D6` / `#C00000`); EN EL TALLER morado (`--taller #EDE7F6` / `#6A4C93`); estado amarillo (`--est #FFF8DB` / `#BF9000`).
+- **Letra**: `'Atkinson Hyperlegible',Verdana,sans-serif` (11 animaciones; tests y portada con `Arial` además).
+- **Modo claro/oscuro** (14): clave `tema` en `localStorage` (la misma que Automatismos: el sitio es el mismo) y `data-theme` en `<html>`.
+- **Barra de arriba** (11): `<header class="barra">` con `<a class="btn back">` y migas `<nav class="migas" aria-label="Estás en">` (separador `<span class="sep">›</span>`; la última, `<b aria-current="page">`). No usa las clases de Automatismos (`.topbar`, `.tbback`, `.crumbs`).
+- **Corriente**: `.flow` con `display:none` hasta que pasa corriente y `animation: run .9s linear infinite` (11); con «reducir movimiento», quieta y `opacity:.8`.
+- **Botón grande final** (`.nextbig`, 11): «Siguiente: P1.2 Título →» (las del Tema 2, con su nombre: «Siguiente: Cablear las entradas →»); en la última, «Has llegado al final de … · Volver a las animaciones →».
+- **Cortes de ancho** (11): 1100 px (página), 460 px y 340 px.
+- **Tests** (los 2): cada pregunta `{n, ans, tema, t, dif, tipo, q, ok, d, j, img, cap, cat}` y, si lleva tabla, `tab`; `dif` `M` o `D`; `tipo` en mayúsculas (`MED`, `TAB`, `SIM`, `PROG`, `TIEM`, `MEM`, `LOGO`, `CAB`…). Title de volver: «Volver al índice (Esc)». Textos fijos, `IMGS`, funciones y corte de 1240 px, como en Automatismos. Último modo en `localStorage`, clave `testModoDom` (los 2).
+
 ## Comprobaciones automáticas
 - **Antes de publicar**, `comprobar_web.py` (proyecto «Materiales para instituto», `claude/herramientas/`; skill «comprobar-web-de-clase») abre todas las páginas con Chrome en escritorio y en 400 px, en claro y en oscuro. **Errores**: fallos de JavaScript, enlaces rotos (también los que crea la portada), páginas que se salen por la derecha, la tira mal, un archivo que ya no está. **Avisos**: falta el botón de volver, la miga, el modo claro/oscuro o Esc. Con `--antes-git origin/main` dice qué páginas se ven distintas de las publicadas: tienen que ser solo las tocadas.
 - **Al subir**, `.github/workflows/enlaces.yml` (lychee) revisa los enlaces de los `.html` de la raíz; un enlace a un archivo que no existe deja ✗ roja en el commit y manda un correo (la web se publica igual). Un PDF enlazado que aún no está subido va en `.lycheeignore` (una línea) hasta que se suba.
 - **Cada noche**, el repositorio privado `BernardoTorio/comprobaciones` comprueba las tres webs y abre una incidencia si hay errores o páginas que han cambiado de aspecto.
 
-## Los Word originales: `C:\dev\originales`
-Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `C:\dev\originales` (PC del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`.
+## Los Word originales: `C:\dev\instituto\originales`
+Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está en `C:\dev\instituto\originales` (PC del profesor, fuera de git), común a las tres webs: `automatismos\ domotica\ maquinas\` › `temas\ practicas\ ejercicios\ tests\ examenes\ programacion\ otros\`, con la última versión arriba y todas en `versiones\nombre__AAAA-MM-DD_HHMM.docx`; además `_sin_clasificar\`, `_registro\` (índice, log, `pdf_sin_word.txt`), `reglas.csv` y `LEEME.txt`. Reglas de nombres, en `C:\dev\instituto\originales\CLAUDE.md`.
 - **El Word se llama igual que su PDF** (`temas\tema2-automata-programable.docx` → `temas/tema2-automata-programable.pdf`) y lleva la asignatura en el nombre (`…_Automatismos`, `2MT-…`, `…_Maquinas_2MB`); si no, una línea en `reglas.csv`.
 - **Para cambiar un PDF publicado se parte de su Word** (la última o una de `versiones\`). Nunca se rehace desde el PDF sin mirar antes ahí; si no está (`_registro\pdf_sin_word.txt`), se avisa al profesor.
 - **Todo Word nuevo o cambiado se guarda en su sitio** en cuanto está hecho; antes de escribir encima de la última, si no está ya en `versiones\` con su fecha, se copia allí. Sin acceso a la carpeta, se pide; si no se puede, se deja en esta carpeta o en «Claude outputs».
-- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `C:\dev\originales\archivar_ahora.bat`.
+- La tarea de Windows «Archivo de Word de clase» (23:00 o al encender) guarda en `versiones\` los Word nuevos o cambiados de las tres webs, de «Claude outputs» y de Descargas, y pone arriba la última; no mueve ni borra nada. Para que pase ya: `C:\dev\instituto\originales\archivar_ahora.bat`.
 
 ## Cómo se trabaja y cómo se publica
 - Los cambios de aspecto y de motor son de **forma** y se hacen sin más. Si un cambio toca lo que se explica o lo que se pregunta, se pregunta antes al profesor.
 - Cada cambio se prueba en escritorio y en móvil (400 px), en claro y en oscuro, y después en la web publicada.
 - Claude hace él mismo el commit y el push: un commit claro por bloque, a `main`. **No subir nunca zips ni .docx.**
 - Con el `.bat`: doble clic en `subir.bat`. Si hay un `domotica*.zip` (aquí o en Descargas) lo descomprime y lo aparta; después hace `git add -A`, commit con fecha, `git pull` y `push`. Recargar con **Ctrl+F5** si se ve la versión vieja.
-- **Ojo con `subir.bat`**: solo trae lo de GitHub cuando en la carpeta hay cambios que subir y, si los dos lados han tocado lo mismo, **se queda con lo de la carpeta** (`-X ours`). Por eso, **antes de editar nada en `C:\dev\domotica`, `git pull`**; si no, un archivo viejo de la carpeta puede deshacer lo publicado.
+- **Ojo con `subir.bat`**: solo trae lo de GitHub cuando en la carpeta hay cambios que subir y, si los dos lados han tocado lo mismo, **se queda con lo de la carpeta** (`-X ours`). Por eso, **antes de editar nada en `C:\dev\instituto\domotica`, `git pull`**; si no, un archivo viejo de la carpeta puede deshacer lo publicado.
 
 ## Mantenimiento de este archivo
 `CLAUDE.md` es **la única fuente de reglas**; `AGENTS.md` (lo carga Antigravity) solo apunta aquí. Se escribe en presente **lo que vale hoy**; cómo se llegó a ello queda en `git log`.
@@ -118,7 +130,7 @@ Los PDF salen de un Word, que no se sube a GitHub pero **no se pierde**: está e
 **«cierre web»** (al acabar una sesión en la que se ha tocado algo):
 1. `git status`: nada sin subir; ni `.zip`, ni `.docx`, ni copias sueltas (`*-1.html`, PDF que no enlaza nadie). Si hay alguna, se pregunta qué hacer.
 2. ¿Decisión nueva del profesor, archivo, animación o test nuevo, o regla que cambia? Se escribe **en su sección**, en presente, **sustituyendo** lo que contradiga, sin fechas. Si va contra la norma o contra lo de siempre, «(lo pidió el profesor)», para que nadie lo «corrija». Si afecta a las tres webs, en las tres.
-3. Word nuevos o cambiados, guardados en `C:\dev\originales`.
+3. Word nuevos o cambiados, guardados en `C:\dev\instituto\originales`.
 4. `comprobar_web.py` sin errores; `AGENTS.md` sigue siendo solo el puntero.
 5. Si `CLAUDE.md` pasa de **64 KB** (`wc -c CLAUDE.md`), se avisa: toca «compacta los md».
 6. Commit (`CLAUDE.md: …` si solo cambian reglas) y push.
