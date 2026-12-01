@@ -22,7 +22,7 @@ plc-usos.html         Tema 2: «Usos de retardos» (ver abajo)
 test_bloque1.html     Test Bloque 1 (Tema 1 y Prácticas 1 y 2): 89 preguntas, 9 figuras
 test_bloque2.html     Test Bloque 2 (Tema 2 y Práctica 4): 100 preguntas (40 del tema y 60 de la práctica, con sus E/S), 16 figuras; sin letras de medida (no hay esquema de cableado: es el entregable 1 de la P4)
 temas/                apuntes en PDF (tema1-sensores-actuadores.pdf, tema2-automata-programable.pdf)
-practicas/            enunciados en PDF (2MT-P1.pdf … 2MT-P5.pdf, plantilla-logo-doble.pdf)
+practicas/            enunciados en PDF (2MT-P1.pdf … 2MT-P5.pdf, plantilla-logo-doble.pdf) y 2MT-examen-T1-T2-soluciones.pdf (examen de los Temas 1 y 2: esquemas, programa y test solucionados)
 .github/, .lycheeignore   revisión de enlaces al subir
 subir.bat             publica todo con doble clic
 .gitignore            *.zip, *.docx y «Claude outputs/»
@@ -38,6 +38,7 @@ subir.bat             publica todo con doble clic
 - Temas y Prácticas: un recuadro por PDF con enlace `download`; si aún no está en el servidor, un `fetch HEAD` lo marca en gris como «próximamente».
 - Animaciones: un grupo por práctica o tema (Práctica 1, Práctica 2, Tema 2), en el orden en que se dan. Cada animación nueva, con una tarjeta (número, título y una línea) en su grupo y, si es del tema actual, en la `ruta` de `T`. Las soluciones animadas de las prácticas salen en Prácticas y en Animaciones.
 - **Las animaciones del tema que usa una práctica salen también en su grupo** (en Prácticas y en Animaciones): P3 → PNP y NPN, Entradas y Salidas; P4 → Retardos y Usos de retardos; P5 (repaso del examen de programación) → P2.1, Retardos y Usos de retardos. Esas tres prácticas no tienen soluciones animadas: sus grupos se llaman «animaciones del tema que te sirven» (la P5, «animaciones que te sirven», porque lleva también la P2.1). Al añadir una animación de un tema, mirar si alguna práctica la usa.
+- **Exámenes**: al final de Prácticas, un grupo por examen con sus PDF (como «Examen práctico · enunciado y soluciones» en Automatismos). Hoy, «Examen · Temas 1 y 2 y Prácticas 1 a 5 · soluciones», con `practicas/2MT-examen-T1-T2-soluciones.pdf` (los dos esquemas, el programa y el test con cada pregunta, sus opciones y el porqué; sin el cableado del LOGO!, lo pidió el profesor). El Word sale de `claude/domotica/examen_T1_T2/hace.py` (proyecto «Materiales para instituto»), con `soluciones(…, reducida=True)`.
 - Tests: una tarjeta por test; el test vuelve a `index.html#tests`.
 - **Letra delante del número (T, P, E)**, igual en las tres webs: **T** si explica un apartado del tema, **P** si es la solución de un ejercicio de una práctica (`P1.1` … `P1.5`, `P2.1`), **E** si es un ejercicio suelto (`E1`). Las del Tema 2 no llevan número: su tarjeta dice «T2» y en la tira van con su nombre. Va en las tarjetas, en «Ahora en clase» (`ruta` y `chips`), en la tira, en la última miga, en el título y en el botón «Siguiente». Los tests (B1, B2) no llevan letra. La tira la rehace `tira_domotica.py` (proyecto «Materiales para instituto», `claude/herramientas/`), que ya lleva las etiquetas.
 
