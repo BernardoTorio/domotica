@@ -65,8 +65,8 @@ Iguales en las cinco webs (automatismos, domotica, maquinas, RecuperacionAutomat
   Se abre en un caso con `#1`…`#5`. Cada caso lleva, de izquierda a derecha, **el trozo de programa en FUP**, **el cronograma** (uno de ejemplo ya dibujado, «Ver cómo funciona» y en directo; solo dos filas, la entrada y la salida) y **«Para qué sirve»** (por eso no lleva el cajón fijo `.pqs`: en `tira_domotica.py`, `PQS = None`); debajo, «Qué está pasando». **No lleva el extractor del 4.7** (su cronograma es lo que se entrega). Las clases propias empiezan por `us-` (no usar `ejs`: el guion de la tira borra ese nombre).
 
 ## Programas del LOGO! (FUP)
-- **Cada entrada y cada salida salen una sola vez** en cada programa: LOGO!Soft no acepta dos bloques I3 ni dos Q1 (lo pidió el profesor). Si una entrada va a varios bloques, se ramifica su cable; si una salida se usa en otro bloque, la línea sale **después del bloque Q**.
-- Para que se lea mejor, un cable largo se puede **«cortar»** (como «Cortar conexión» en LOGO!Soft): sigue unido en la lógica, pero en el dibujo solo queda un trocito en cada punta con una referencia a la otra («a B004» · «de I3»).
+- **Cada entrada y cada salida salen una sola vez** en cada programa: LOGO!Soft no acepta dos bloques I3 ni dos Q1 (lo pidió el profesor). Si una entrada va a varios bloques, se ramifica su cable; si una salida se usa en otro bloque, la línea sale **después del bloque Q**; una realimentación sin salida pasa por una marca M.
+- Para que se lea mejor, un cable largo se puede **«cortar»** (como «Cortar conexión» en LOGO!Soft): sigue unido en la lógica, pero en el dibujo solo queda un trocito en cada punta con una referencia a la otra («a B004» · «de I3», en un recuadro verde; en LOGO!Soft es «Deshacer/unir conexión» y la referencia lleva además la página y la patilla).
 - Vale para soluciones, apuntes, tests y animaciones. Norma completa: `claude/normas/logo_fup.md` (proyecto «Materiales para instituto»).
 
 ## Tests
@@ -97,11 +97,6 @@ Mismo motor que los de Automatismos (`DATA`, `IMGS`, `show`, `paint`, `answer`, 
 - Todo en reposo. Consumos (bombillas, bobinas, motores) abajo del todo y a la misma altura.
 - Relé auxiliar: común arriba (11, 21) y NC/NA abajo (12-14, 22-24).
 - «Borne» = **tornillo** del aparato. **La aclaración «borne = tornillo» solo se pone en las Prácticas 1 y 2**; en las demás prácticas, exámenes, tests y animaciones ya no se repite (lo pidió el profesor: queda muy repetitivo).
-
-## Programas del LOGO! (FUP) en prácticas, soluciones, exámenes, tests y animaciones
-- **No se repite ninguna entrada ni ninguna salida**: cada bloque I y cada bloque Q sale una sola vez en el programa. La programación del LOGO! no lo acepta (lo pidió el profesor como norma para siempre).
-- Si una entrada va a varios bloques, su línea se ramifica con un punto. Si una salida hace falta en otro bloque, la línea sale **después del bloque Q**; una realimentación sin salida pasa por una marca M.
-- Para que se entienda mejor, una línea se puede **desconectar** (en LOGO!Soft, «Deshacer/unir conexión»): deja de verse, pero sigue conectada en la lógica, y en cada extremo queda una referencia al otro (bloque y patilla, por ejemplo «B001/1» en la salida de I4 e «I4» en la patilla 1 de B001). En los dibujos, recuadro lila.
 
 ## Valores fijos (se repiten en las páginas: respetarlos en las nuevas)
 Entre paréntesis, en cuántos `.html` aparecen (hay 14: 11 animaciones, 2 tests y la portada).
