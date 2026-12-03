@@ -64,6 +64,11 @@ Iguales en las cinco webs (automatismos, domotica, maquinas, RecuperacionAutomat
   5. Filtro de señales dudosas: el mismo programa que el 3, con el detector S3 (I7) y una señal que va y viene (allí lo normal son 20-90 s; aquí, 0,5-2 s).
   Se abre en un caso con `#1`…`#5`. Cada caso lleva, de izquierda a derecha, **el trozo de programa en FUP**, **el cronograma** (uno de ejemplo ya dibujado, «Ver cómo funciona» y en directo; solo dos filas, la entrada y la salida) y **«Para qué sirve»** (por eso no lleva el cajón fijo `.pqs`: en `tira_domotica.py`, `PQS = None`); debajo, «Qué está pasando». **No lleva el extractor del 4.7** (su cronograma es lo que se entrega). Las clases propias empiezan por `us-` (no usar `ejs`: el guion de la tira borra ese nombre).
 
+## Programas del LOGO! (FUP)
+- **Cada entrada y cada salida salen una sola vez** en cada programa: LOGO!Soft no acepta dos bloques I3 ni dos Q1 (lo pidió el profesor). Si una entrada va a varios bloques, se ramifica su cable; si una salida se usa en otro bloque, la línea sale **después del bloque Q**.
+- Para que se lea mejor, un cable largo se puede **«cortar»** (como «Cortar conexión» en LOGO!Soft): sigue unido en la lógica, pero en el dibujo solo queda un trocito en cada punta con una referencia a la otra («a B004» · «de I3»).
+- Vale para soluciones, apuntes, tests y animaciones. Norma completa: `claude/normas/logo_fup.md` (proyecto «Materiales para instituto»).
+
 ## Tests
 Mismo motor que los de Automatismos (`DATA`, `IMGS`, `show`, `paint`, `answer`, `result`). Si se mejora el motor en un sitio, se lleva a todos.
 - Mapa de preguntas a la izquierda (verde, rojo, gris) y «Cómo vas» a la derecha; en el móvil, una barra abajo que abre el mapa.
