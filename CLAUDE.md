@@ -98,6 +98,11 @@ Mismo motor que los de Automatismos (`DATA`, `IMGS`, `show`, `paint`, `answer`, 
 - Relé auxiliar: común arriba (11, 21) y NC/NA abajo (12-14, 22-24).
 - «Borne» = **tornillo** del aparato. **La aclaración «borne = tornillo» solo se pone en las Prácticas 1 y 2**; en las demás prácticas, exámenes, tests y animaciones ya no se repite (lo pidió el profesor: queda muy repetitivo).
 
+## Programas del LOGO! (FUP) en prácticas, soluciones, exámenes, tests y animaciones
+- **No se repite ninguna entrada ni ninguna salida**: cada bloque I y cada bloque Q sale una sola vez en el programa. La programación del LOGO! no lo acepta (lo pidió el profesor como norma para siempre).
+- Si una entrada va a varios bloques, su línea se ramifica con un punto. Si una salida hace falta en otro bloque, la línea sale **después del bloque Q**; una realimentación sin salida pasa por una marca M.
+- Para que se entienda mejor, una línea se puede **desconectar** (en LOGO!Soft, «Deshacer/unir conexión»): deja de verse, pero sigue conectada en la lógica, y en cada extremo queda una referencia al otro (bloque y patilla, por ejemplo «B001/1» en la salida de I4 e «I4» en la patilla 1 de B001). En los dibujos, recuadro lila.
+
 ## Valores fijos (se repiten en las páginas: respetarlos en las nuevas)
 Entre paréntesis, en cuántos `.html` aparecen (hay 14: 11 animaciones, 2 tests y la portada).
 - **Paleta de las animaciones** (`:root`, 11): `--bg #eef2ea`, `--ink #141414`, `--muted #4b5563`, `--paper #ffffff`, `--accent #4f7f2a`, `--head #1F4E79`; cables 230 V `--fase #7B3F00` (marrón; 12 con la portada) y `--neutro #1F5FD0`; 12 Vcc `--pos #D00000` y `--neg #141414`; tierra `--pe #3A9A3A` (`stroke-dasharray:4 3`); corriente `--flow #ffb800`. Oscuro: `--bg #141a20`, `--paper #1e252d`, `--ink #e9edf1`, `--muted #a9b4bf`, `--fase #c9864a`, `--neutro #6fa8ff`, `--flow #ffd23f`. Verdes de la portada, los de Automatismos (`#5E8C1A`, `#6A9A1F`, `#9CCB4A`).
