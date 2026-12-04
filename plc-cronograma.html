@@ -105,7 +105,10 @@ html[data-theme=dark] .r0{fill:#6fa8ff}
 html[data-theme=dark] .lnk{stroke:#6fa8ff}html[data-theme=dark] .lnk.on{stroke:#ff4d4d}
 html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff4d4d}
 .w12{stroke:var(--pos)}.w230{stroke:var(--fase)}
-.io,.blk{fill:#FCD98A;stroke:#111;stroke-width:2}
+.io,.blk{fill:#FFDE8C;stroke:#111;stroke-width:2}
+.lsico path{stroke:#111;stroke-width:2;fill:none;stroke-linejoin:miter}.lsico .dsh{stroke-width:1.5;stroke-dasharray:3 2}
+.stub.pg{stroke:#2E7D32}html[data-theme=dark] .stub.pg{stroke:#9ed27a}
+.plus rect{fill:#E6E6E6;stroke:#7A7A7A;stroke-width:1}.plus path{stroke:#1A2E5C;stroke-width:2}
 .iot{font-size:20px;font-weight:700;fill:#111}
 .blab{font-size:13px;font-weight:700;fill:var(--ink)}
 .icon rect{stroke:#111;stroke-width:2}.icon path{stroke:#111;stroke-width:3;fill:none}
@@ -155,10 +158,10 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
 <div class="cab"><h1>Retardo a la conexión y a la desconexión: el cronograma</h1><span class="tag">TEMA 2</span></div>
 <p class="sub">El pulsador <b>S1 ▲</b> (entrada <b>I2</b>) llega <b>a la vez</b> a dos temporizadores del LOGO!: <b>B001, retardo a la conexión</b>, que manda la bombilla <b>E1</b> (Q1), y <b>B002, retardo a la desconexión</b>, que manda el enchufe <b>TC1</b> con el extractor (Q2). Mantén pulsado S1 un rato, suéltalo y mira el cronograma: se dibuja solo. Después prueba una pulsación corta.</p>
 <div class="zona">
-<div class="lamina"><svg id="esq" viewBox="0 0 900 400" role="img" aria-labelledby="svgt">
+<div class="lamina"><svg id="esq" viewBox="0 0 900 424" role="img" aria-labelledby="svgt">
 <title id="svgt">Programa del LOGO! en FUP: la entrada I2 (pulsador S1) va a la patilla Trg de B001, retardo a la conexión, que manda Q1 (bombilla E1), y a la de B002, retardo a la desconexión, que manda Q2 (enchufe TC1 con el extractor)</title>
 <!-- marco del programa -->
-<rect class="frame" x="172" y="22" width="470" height="366" rx="10"/>
+<rect class="frame" x="172" y="22" width="470" height="394" rx="10"/>
 <text class="zlab" x="182" y="40">Programa del LOGO! (FUP) · en la simulación: <tspan class="r1">rojo = 1</tspan>, <tspan class="r0">azul = 0</tspan></text>
 <text class="zlab" x="20" y="40">En el panel</text>
 <text class="zlab" x="662" y="40">En el panel</text>
@@ -168,8 +171,8 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
 <!-- líneas del programa -->
 <path id="lI2" class="lnk" d="M250 205 H300 M300 115 V305 M300 115 H340 M300 305 H340"/>
 <circle id="nI2" class="nodo" cx="300" cy="205" r="5"/>
-<path id="lQ1" class="lnk" d="M490 115 H560"/>
-<path id="lQ2" class="lnk" d="M490 305 H560"/>
+<path id="lQ1" class="lnk" d="M440 115 H560"/>
+<path id="lQ2" class="lnk" d="M440 305 H560"/>
 <!-- cables de las salidas (230 V) -->
 <path id="wQ1" class="wire w230" d="M610 115 H700"/>
 <path id="wQ2" class="wire w230" d="M610 305 H690"/>
@@ -191,21 +194,27 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
 
 <!-- B001 retardo a la conexión -->
 <text class="blab" x="415" y="52" text-anchor="middle">B001 · a la conexión</text>
-<rect class="blk" x="340" y="60" width="150" height="110" rx="3"/>
-<g class="icon"><rect x="390" y="85" width="50" height="50" fill="none"/><path d="M390 122 H416 V98 H440"/></g>
-<text class="pin" x="336" y="109" text-anchor="end">Trg</text>
-<line class="stub" x1="322" y1="145" x2="340" y2="145"/><text class="pin" x="318" y="149" text-anchor="end">T</text>
-<text class="par" x="415" y="190" text-anchor="middle" id="pT1">T = 03:00s</text>
-<text class="ta" x="415" y="210" text-anchor="middle" id="ta1"></text>
+<rect class="blk" x="340" y="60" width="100" height="110"/>
+<!-- icono de LOGO!Soft: la entrada arriba y la salida abajo; la salida SUBE T después (línea discontinua) -->
+<g class="lsico"><path d="M352 100 H368 V82 H418 V100 H428"/><path d="M352 152 H398 V134 H418 V152 H428"/><path class="dsh" d="M368 134 V152"/></g>
+<text class="pin" x="338" y="109" text-anchor="end">Trg</text>
+<line class="stub pg" x1="318" y1="148" x2="340" y2="148"/><text class="pin" x="320" y="143">T</text>
+<g class="plus"><rect x="383" y="176" width="14" height="14"/><path d="M386 183 H394 M390 179 V187"/></g>
+<text class="par" x="390" y="206" text-anchor="middle">Rem = off</text>
+<text class="par" x="390" y="223" text-anchor="middle" id="pT1">03:00s+</text>
+<text class="ta" x="585" y="164" text-anchor="middle" id="ta1"></text>
 
 <!-- B002 retardo a la desconexión -->
 <text class="blab" x="415" y="242" text-anchor="middle">B002 · a la desconexión</text>
-<rect class="blk" x="340" y="250" width="150" height="110" rx="3"/>
-<g class="icon"><rect x="390" y="275" width="50" height="50" fill="none"/><path d="M390 288 H416 V312 H440"/></g>
-<text class="pin" x="336" y="299" text-anchor="end">Trg</text>
-<line class="stub" x1="322" y1="320" x2="340" y2="320"/><text class="pin" x="318" y="324" text-anchor="end">R</text>
-<line class="stub" x1="322" y1="342" x2="340" y2="342"/><text class="pin" x="318" y="346" text-anchor="end">T</text>
-<text class="par" x="415" y="380" text-anchor="middle" id="pT2">T = 03:00s</text>
+<rect class="blk" x="340" y="250" width="100" height="110"/>
+<!-- icono de LOGO!Soft: la entrada arriba y la salida abajo; la salida BAJA T después (línea discontinua) -->
+<g class="lsico"><path d="M352 290 H366 V272 H386 V290 H428"/><path d="M352 342 H366 V324 H412 V342 H428"/><path class="dsh" d="M386 324 V342"/></g>
+<text class="pin" x="338" y="299" text-anchor="end">Trg</text>
+<line class="stub" x1="318" y1="324" x2="340" y2="324"/><text class="pin" x="320" y="319">R</text>
+<line class="stub pg" x1="318" y1="346" x2="340" y2="346"/><text class="pin" x="320" y="341">T</text>
+<g class="plus"><rect x="383" y="366" width="14" height="14"/><path d="M386 373 H394 M390 369 V377"/></g>
+<text class="par" x="390" y="396" text-anchor="middle">Rem = off</text>
+<text class="par" x="390" y="412" text-anchor="middle" id="pT2">03:00s+</text>
 <text class="ta" x="560" y="358" text-anchor="middle" id="ta2"></text>
 
 <!-- Q1 y Q2 -->
@@ -234,7 +243,7 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
 
 <div class="panelc">
  <h3>Pulsador S1 ▲ · entrada I2</h3>
- <button id="bS1" class="big" type="button" aria-pressed="false">Mantén pulsado<small>tecla M · doble clic: fijado</small></button>
+ <button id="bS1" class="big" type="button" aria-pressed="false">Mantén pulsado<small>tecla M</small></button>
  <h3>Otras pruebas</h3>
  <div class="seg" id="pruebas"><button id="bAuto" type="button" aria-pressed="false">Pulsos cortos<small>medio segundo sí, medio no · C</small></button><button id="bSlow" type="button" aria-pressed="false">Cámara lenta<small>tecla L</small></button><button id="bFreeze" type="button" aria-pressed="false">Congelar<small>tecla F</small></button></div>
  <h3><label for="T">Parámetro T de los dos bloques</label></h3>
@@ -251,7 +260,7 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
  <div class="chartwrap"><canvas id="cv" aria-label="Cronograma de la entrada I2 y de las salidas Q1 y Q2"></canvas></div>
 </section>
 
-<p class="ayuda">Toca el <b>pulsador</b> en el dibujo o usa su botón: está pulsado mientras aprietas. <b>Doble clic</b> lo deja <b>fijado</b> (recuadro amarillo); un clic más lo suelta. Teclas: <b>M</b> pulsador, <b>C</b> pulsos cortos, <b>L</b> cámara lenta, <b>F</b> congelar, <b>Esc</b> volver al índice.</p>
+<p class="ayuda">Toca el <b>pulsador</b> en el dibujo o usa su botón: está pulsado <b>solo mientras aprietas</b> (aquí el doble clic no lo deja fijado). Teclas: <b>M</b> pulsador, <b>C</b> pulsos cortos, <b>L</b> cámara lenta, <b>F</b> congelar, <b>Esc</b> volver al índice.</p>
 <div class="cajas">
 <div class="caja est"><b class="t">Qué está pasando</b><div id="estado" aria-live="polite"></div></div><div class="caja pqs"><b class="t">Para qué sirve</b><p>Para entender los <b>temporizadores</b> del LOGO! y aprender a leer y dibujar un <b>cronograma</b>. El de conexión tarda en encender y el de desconexión tarda en apagar: en el cronograma se ve qué cambio va retrasado. Lo usarás en la Práctica 4, en la persiana y en la luz y el extractor del baño. En la animación siguiente, <b>Usos de retardos</b>, tienes cinco ejemplos de para qué se usan.</p></div>
 <div class="caja como"><b class="t">Cómo se lee el cronograma</b><p>Es un dibujo de cómo cambian las señales con el tiempo. Cada fila es una señal: <b>arriba es 1</b> y <b>abajo es 0</b>. Las <b>líneas discontinuas</b> marcan cada vez que cambia I2: así ves qué salida cambia <b>a la vez</b> que I2 y cuál va <b>retrasada</b>. La flecha de debajo de Q1 y Q2 mide el tiempo que ha contado el bloque.</p></div>
@@ -433,11 +442,12 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
 
   /* ---------- parámetro T ---------- */
   function setT(v){ st.T = v; $('Tv').textContent = v; $('Tl').textContent = '(en LOGO!Soft, ' + logo(v) + ')';
-    $('pT1').textContent = 'T = ' + logo(v); $('pT2').textContent = 'T = ' + logo(v); }
+    $('pT1').textContent = logo(v) + '+'; $('pT2').textContent = logo(v) + '+'; }
   $('T').addEventListener('input', function(){ setT(+this.value); });
   setT(3);
 
-  /* ---------- mandos: pulsador (mantener; doble clic = fijado) ---------- */
+  /* ---------- mandos: pulsador (solo mientras se mantiene; aquí el doble clic NO lo fija: lo pidió el profesor,
+     para ver bien cada pulsación en el cronograma) ---------- */
   function press(down){ if (st.frozen) return; if (st.auto) setAuto(false); st.s1 = down; }
   var latched = false, lastDown = 0, skipUp = false;
   function markLatched(){ $('bS1').classList.toggle('latched', latched); $('gS1').classList.toggle('latched', latched); }
@@ -446,7 +456,6 @@ html[data-theme=dark] .nodo{fill:#6fa8ff}html[data-theme=dark] .nodo.on{fill:#ff
       e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(_){}
       var now = Date.now();
       if (latched){ latched = false; skipUp = true; press(false); markLatched(); return; }
-      if (now - lastDown < 380){ latched = true; skipUp = true; lastDown = 0; press(true); markLatched(); return; }
       lastDown = now; press(true);
     });
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){ el.addEventListener(n, function(){
