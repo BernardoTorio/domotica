@@ -93,6 +93,13 @@ Mismo motor que los de Automatismos (`DATA`, `IMGS`, `show`, `paint`, `answer`, 
   - 1.5 (`f15.png`): Ⓐ Ⓑ el 11 y el 12 del termostato S3 · Ⓒ Ⓓ el A1 y el A2 de KA1 · Ⓔ Ⓕ el 11 y el 14 de KA1.
   - 2.1 (`f21.png`): Ⓐ Ⓑ Ⓒ el 11, el 12 y el 14 del crepuscular S2 · Ⓓ Ⓔ Ⓕ el 11, el 14 y el 24 del pulsador S1 · Ⓖ Ⓗ el 11 y el 12 de KA1 · Ⓙ Ⓚ el A1A y el A2 del motor M1.
 
+### Cómo se escriben las preguntas de un test (lo pidió el profesor)
+Vale para **todo test que se pida**, en la web, en papel o en un examen, y es igual en las tres asignaturas:
+- **De los repasos ya hechos, como mucho 20 de cada 50** (el 40 %). Las demás se crean **nuevas pero parecidas**: otra situación, otro punto de medida u otros datos. Cambiar solo los nombres de los aparatos no es una pregunta nueva.
+- **La letra buena va repartida**: no hace falta el mismo número de cada una, pero no se puede repetir siempre la misma.
+- **La buena no es siempre la más larga**: como mucho en el 30 % de las preguntas. Tampoco siempre la más corta.
+- Las tres cosas **se cuentan con un programa** antes de entregar el test.
+
 ## Criterios de dibujo de los esquemas de Domótica (obligatorios)
 - **Colores**: 230 Vca, fase **marrón** y neutro **azul**; 12 Vcc, positivo **rojo** y negativo **negro**. Símbolos, nombres y números en negro. Tierra en verde, discontinua.
 - **Nombres** de los aparatos a la izquierda del símbolo; **números de bornes** pegados al símbolo y a la derecha del hilo.
