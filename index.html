@@ -245,6 +245,10 @@ details.grp summary:hover,details.grp summary:focus-visible{border-radius:5px}
     <div class="ico">PDF</div>
     <div>Práctica 5 · Repaso para el examen de programación<small>Cinco programas tipo examen con el cableado de la P4, cada uno pedido de una forma distinta: esquema de relés, programa con fallos, secuencia, enunciado completo y lista de requisitos</small></div>
   </a>
+  <a class="pdf" href="practicas/2MT-P6.pdf" download>
+    <div class="ico">PDF</div>
+    <div>Práctica 6 · Mejoras de la P5<small>Cinco mejoras de los programas de la P5 con bloques nuevos: flancos, contador, generador de impulsos, reloj horario y textos de aviso. Se cablea un pulsador nuevo (S4) a I5 e I6</small></div>
+  </a>
     <h2 class="sec" style="margin-top:26px">Animaciones de cada práctica · toca una para verlas</h2>
   <details class="grp">
     <summary><span class="gt">Práctica 1 · animaciones de las soluciones</span><span class="gn">5 animaciones</span></summary>
@@ -502,7 +506,7 @@ details.grp summary:hover,details.grp summary:focus-visible{border-radius:5px}
   var T = [
     {n:1, t:'Sensores y actuadores', pdf:'temas/tema1-sensores-actuadores.pdf', chips:[['Práctica 1','practicas/2MT-P1.pdf'],['Práctica 2','practicas/2MT-P2.pdf'],['Comprobación con el polímetro','practicas/2MT-P2_comprobacion_polimetro.pdf'],['6 animaciones','#animaciones'],['Test Bloque 1','test_bloque1.html']],
      ruta:[['P1.1','p1-1.html'],['P1.2','p1-2.html'],['P1.3','p1-3.html'],['P1.4','p1-4.html'],['P1.5','p1-5.html'],['P2.1','p2-1.html']]},
-    {n:2, t:'El autómata programable', pdf:'temas/tema2-automata-programable.pdf', chips:[['Práctica 3','practicas/2MT-P3.pdf'],['Plantilla del LOGO!','practicas/plantilla-logo-doble.pdf'],['Práctica 4','practicas/2MT-P4.pdf'],['Práctica 5','practicas/2MT-P5.pdf'],['5 animaciones','#animaciones'],['Test Bloque 2','test_bloque2.html']],
+    {n:2, t:'El autómata programable', pdf:'temas/tema2-automata-programable.pdf', chips:[['Práctica 3','practicas/2MT-P3.pdf'],['Plantilla del LOGO!','practicas/plantilla-logo-doble.pdf'],['Práctica 4','practicas/2MT-P4.pdf'],['Práctica 5','practicas/2MT-P5.pdf'],['Práctica 6','practicas/2MT-P6.pdf'],['5 animaciones','#animaciones'],['Test Bloque 2','test_bloque2.html']],
      ruta:[['PNP y NPN','pnp-npn.html'],['Entradas','plc-entradas.html'],['Salidas','plc-salidas.html'],['Retardos','plc-cronograma.html'],['Usos de retardos','plc-usos.html']]}
   ];
   function link(c){ var f = /\.pdf$/.test(c[1]); return '<a href="'+c[1]+'"'+(f?' download':'')+'>'+c[0]+'</a>'; }
